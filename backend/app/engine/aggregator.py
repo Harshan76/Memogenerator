@@ -39,10 +39,18 @@ def calculate_score(data: ApplicationInput, metrics: Metrics) -> Scoring:
     # 4. Collateral / LTV
     if metrics.ltv <= 0.7:
         score += 100
-        positives.append(f"Strong Collateral (LTV <= 70%): {int(metrics.ltv*100)}%")
+        positives.append(f"Strong Collateral (LTV <= 70%): {int(metrics.ltv*100) if metrics.ltv != 999.0 else 'N/A'}%")
     elif metrics.ltv > 0.85:
         score -= 50
-        negatives.append(f"Weak Collateral (LTV > 85%): {int(metrics.ltv*100)}%")
+        negatives.append(f"Weak Collateral (LTV > 85%): {int(metrics.ltv*100) if metrics.ltv != 999.0 else 'N/A'}%")
+
+    # 4.5 Liquidity (Current Ratio)
+    if metrics.current_ratio >= 1.5:
+        score += 50
+        positives.append(f"Healthy Liquidity (Current Ratio >= 1.5): {metrics.current_ratio}")
+    elif metrics.current_ratio < 1.0:
+        score -= 50
+        negatives.append(f"Weak Liquidity (Current Ratio < 1.0): {metrics.current_ratio}")
 
     # 5. ML Anomaly Check
     anomaly = fraud_detector.is_anomaly(metrics.dscr, metrics.debt_to_equity, metrics.ltv)

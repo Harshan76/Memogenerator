@@ -18,6 +18,8 @@ class Financials(BaseModel):
     existing_debt_service: float
     total_debt: float
     total_equity: float
+    current_assets: float = 0.0
+    current_liabilities: float = 0.0
 
 class ApplicationInput(BaseModel):
     client: Client

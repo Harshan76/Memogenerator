@@ -15,12 +15,15 @@ def calculate_metrics(data: ApplicationInput) -> Metrics:
 
     # D/E = Total Debt / Total Equity
     debt_to_equity = fin.total_debt / fin.total_equity if fin.total_equity > 0 else 999.0
+    
+    # Current Ratio = Current Assets / Current Liabilities
+    current_ratio = fin.current_assets / fin.current_liabilities if fin.current_liabilities > 0 else 2.0 # Default to healthy if not provided
 
     return Metrics(
-        dscr=round(dscr, 2),
-        ltv=round(ltv, 2),
-        debt_to_equity=round(debt_to_equity, 2),
-        current_ratio=0.0
+        dscr=round(float(dscr), 2),
+        ltv=round(float(ltv), 2),
+        debt_to_equity=round(float(debt_to_equity), 2),
+        current_ratio=round(float(current_ratio), 2)
     )
 
 def evaluate_five_cs(data: ApplicationInput, metrics: Metrics) -> dict:

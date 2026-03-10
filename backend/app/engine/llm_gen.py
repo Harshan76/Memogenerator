@@ -8,15 +8,18 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 def generate_cam(context: dict) -> str:
-    prompt = f"""You are an expert Credit Risk Officer. Write a concise Credit Appraisal Memo (CAM) based ONLY on the following JSON data. Do not make up numbers.
-Data: {context}
+    prompt = f"""You are an senior Credit Risk Officer. Write a professional, comprehensive Credit Appraisal Memo (CAM) based ONLY on the following JSON data. 
+    Use a formal tone and provide deep insights into the financial health of the company.
 
-Structure the output in Markdown:
-# Executive Summary
-# Financial Analysis (Capacity & Capital)
-# Risk Mitigants (Collateral & Conditions)
-# Final Recommendation
-"""
+    Data: {context}
+
+    Structure the output in Markdown with these sections:
+    # Executive Summary (Overview of the request and system recommendation)
+    # Financial Analysis (Detailed analysis of DSCR, Leverage, and Liquidity/Current Ratio)
+    # The 5 C's Assessment (Character, Capacity, Capital, Collateral, Conditions)
+    # Risk Mitigants & Anomaly Detection (Address any fraud flags or outliers)
+    # Final Recommendation (Justified conclusion)
+    """
     if not client:
         return _mock_cam(context)
     
